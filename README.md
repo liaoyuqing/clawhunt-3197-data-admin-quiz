@@ -15,13 +15,14 @@ data/
   fixtures.json         情景题 -> 素材文件的映射与分类
   personas.json         虚构人名清单（自检用）
 fixtures/               情景题使用的虚构记录与日志素材（交付物 4）
-  dedup-001.json ~ dedup-006.json      6 组查重记录，每组 2 条企业记录
+  dedup-001 ~ 004、dedup-006.json      5 组查重记录，每组 2 条企业记录
   import-report-001.json               导入校验报告（120 行批次）
   import-report-002.json               导入校验报告（48 行批次）
   export-requests-001.json             导出申请与岗位字段白名单
   export-requests-002.json             导出申请与岗位字段白名单
   audit-log-001.log                    审计日志（9 条记录）
   ai-suggestions-001.json              AI 清洗建议（5 条）
+  ai-suggestions-002.json              AI 清洗建议（5 条，含破坏性动作与对外发送）
 tools/
   build_bank.py         由 data/ 生成 bank/ 三个文件
   validate_bank.py      题库自检（36 项断言）
@@ -67,7 +68,7 @@ python tools/validate_bank.py
 | --- | --- |
 | 题数与分布 | 共 30 题；单选 8、多选 6、判断 4、情景 12；question_id 唯一；题干不重复 |
 | 字段完整性 | 8 个字段齐备且非空；选项不少于 2 项且无空选项；答案字母在选项范围内；单选单字母、多选至少 2 个字母、判断固定 A/B |
-| 情景与素材 | 情景题 12 道；五类分类齐备；查重判定类不少于 5 道；引用的素材文件真实存在；题干出现素材编号；题干中的记录号与代码与素材一致 |
+| 情景与素材 | 情景题 12 道；五类分类齐备；查重判定类不少于 5 道（实际 5 道）；AI 复核 2 道；引用的素材文件真实存在；题干出现素材编号；题干中的记录号与代码与素材一致 |
 | 查重素材结构 | 每组恰好 2 条记录，含记录号、企业名称、统一社会信用代码、联系人、更新时间 |
 | 统一社会信用代码 | 按 GB 32100-2015 加权模 31 复算校验位；`uscc_valid` 声明与实际一致；校验报告里的错误码与取值自洽 |
 | CSV 与 JSON | JSON 可被标准 `json` 解析且为数组；CSV 表头顺序正确、行数相等、question_id 一一对应、逐字段一致 |
@@ -94,7 +95,7 @@ python tools/run_checks.py
 | 验收标准 | 实现 | 证据 |
 | --- | --- | --- |
 | 1. 共 30 题，题型数量与本单一致 | `bank/questions.json` 共 30 条，`type` 计数为 single_choice 8、multiple_choice 6、true_false 4、scenario 12 | `docs/checks/validate.log` 中「题数等于 30」与「题型分布 8/6/4/12」两行 |
-| 2. 查重判定类情景不少于 5 道，每道附 2 条虚构记录 | S01 至 S06 共 6 道，对应 `fixtures/dedup-001.json` 至 `dedup-006.json`，每组 2 条记录，含名称、统一社会信用代码、联系人、更新时间 | `docs/checks/validate.log` 中「查重判定类情景不少于 5 道」「查重素材各含 2 条记录且字段齐备」两行 |
+| 2. 查重判定类情景不少于 5 道，每道附 2 条虚构记录 | S01 至 S05 共 5 道，对应 `fixtures/dedup-001.json` 至 `dedup-006.json`，每组 2 条记录，含名称、统一社会信用代码、联系人、更新时间 | `docs/checks/validate.log` 中「查重判定类情景不少于 5 道」「查重素材各含 2 条记录且字段齐备」两行 |
 | 3. 每题都有答案、解析与知识点 | 自检逐题断言 answer / explanation / knowledge_point 非空，解析不少于 40 字，知识点格式为 `KP-nn 名称` | `docs/checks/validate.log` 中「八个字段齐备且非空」「解析长度不少于 40 字」「知识点编号格式」三行；`bank/knowledge-map.md` 列出 12 个知识点与题号 |
 | 4. JSON 能被标准解析器解析 | `json.load` 解析 `bank/questions.json`；CSV 侧用 `csv.DictReader` 解析后与 JSON 逐题比对 | `docs/checks/validate.log` 中「questions.json 存在且可被标准 json 解析」「CSV 与 JSON 逐题逐字段一致」两行 |
 
@@ -102,13 +103,15 @@ python tools/run_checks.py
 
 | 类别 | 题号 | 素材 |
 | --- | --- | --- |
-| 查重判定（6 道） | S01 - S06 | dedup-001 ~ dedup-006 |
-| 导入校验报告纠错（2 道） | S07 - S08 | import-report-001、import-report-002 |
-| 导出申请审批（2 道） | S09 - S10 | export-requests-001、export-requests-002 |
-| 审计日志排查（1 道） | S11 | audit-log-001.log |
-| AI 清洗建议复核（1 道） | S12 | ai-suggestions-001.json |
+| 查重判定（5 道） | S01 - S05 | dedup-001 ~ 004、dedup-006 |
+| 导入校验报告纠错（2 道） | S06 - S07 | import-report-001、import-report-002 |
+| 导出申请审批（2 道） | S08 - S09 | export-requests-001、export-requests-002 |
+| 审计日志排查（1 道） | S10 | audit-log-001.log |
+| AI 清洗建议复核（2 道） | S11 - S12 | ai-suggestions-001、ai-suggestions-002 |
 
-6 组查重记录覆盖了六种结论形态：代码相同名称不同（确定重复）、代码缺失但三要素一致（确定重复）、字号相同主体不同（不重复）、曾用名与现用名交叉（疑似重复）、异地同名（不重复）、校验位被补录错误（确定重复并修正代码）。题干只引用素材编号与关键字段，完整记录在 `fixtures/` 中。
+5 组查重记录覆盖了五种结论形态：代码相同名称不同（确定重复，考察更名）、代码缺失但名称地址法人一致（确定重复，须核对营业执照）、字号相同主体不同（不重复，登记为关联企业）、曾用名与现用名交叉（疑似重复，须调取更名证明）、第 18 位校验位被人工补录错误（确定重复并修正代码）。题干只引用素材编号与关键字段，完整记录在 `fixtures/` 中。
+
+两道 AI 复核情景题分别考察「可采纳的确定性规则」与「必须拦下的破坏性动作、合并动作与对外发送」：S11 的判断依据是动作性质而非置信度，S12 追加了「前 17 位相同不等于同一主体」这一容易被置信度掩盖的陷阱。
 
 ## 数据声明
 

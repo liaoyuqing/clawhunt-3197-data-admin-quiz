@@ -291,6 +291,9 @@ def check_csv_json(ck: Checker, questions: list[dict]) -> None:
             diffs.append(f'{qid}.options')
     ck.check('CSV 与 JSON 逐题逐字段一致', not diffs, ', '.join(diffs[:10]))
 
+    ck.check('CSV 行尾统一为 CRLF', '\r\n' in text and text.count('\n') == text.count('\r\n'), '存在裸 LF 行尾')
+    ck.check('bank/ 下无残留 .tmp 临时文件', not list(BANK.glob('*.tmp')), '存在 ' + str([p.name for p in BANK.glob('*.tmp')]))
+
 
 def check_no_real_names(ck: Checker) -> None:
     personas = set(load_json(DATA / 'personas.json')['persons'])

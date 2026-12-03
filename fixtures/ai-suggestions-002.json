@@ -1,0 +1,42 @@
+{
+  "fixture_id": "ai-suggestions-002",
+  "model_note": "清洗助手只读取会员档案与对接记录文本，生成候选动作；不写库、不发送、不做金额与等级计算。",
+  "review_queue": "AI_REVIEW_2026_11_28",
+  "suggestions": [
+    {
+      "suggestion_id": "B1",
+      "type": "normalize",
+      "target_count": 212,
+      "confidence": 0.98,
+      "text": "把联系邮箱中的大写字母统一为小写，并去掉首尾空格"
+    },
+    {
+      "suggestion_id": "B2",
+      "type": "delete",
+      "target_count": 30,
+      "confidence": 0.94,
+      "text": "把连续 30 天无对接记录的会员档案直接标记删除"
+    },
+    {
+      "suggestion_id": "B3",
+      "type": "merge",
+      "target_count": 8,
+      "confidence": 0.73,
+      "text": "把统一社会信用代码前 17 位相同的 8 组记录合并"
+    },
+    {
+      "suggestion_id": "B4",
+      "type": "enrich",
+      "target_count": 66,
+      "confidence": 0.58,
+      "text": "根据企业名称中的关键词补充行业分类"
+    },
+    {
+      "suggestion_id": "B5",
+      "type": "notify",
+      "target_count": 30,
+      "confidence": 0.85,
+      "text": "把长期无对接的会员清单发到会员运营组外部协作群"
+    }
+  ]
+}

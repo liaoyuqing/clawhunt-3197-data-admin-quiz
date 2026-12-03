@@ -21,7 +21,7 @@ $ python tools/validate_bank.py --json
 [PASS] 题干中出现素材编号
 [PASS] 查重素材各含 2 条记录且字段齐备
 [PASS] 题干与查重素材的记录号、代码一致
-[PASS] 查重素材中的统一社会信用代码校验位正确（共校验 10 条）
+[PASS] 查重素材中的统一社会信用代码校验位正确（共校验 8 条）
 [PASS] uscc_valid 声明与实际一致
 [PASS] 校验报告的错误码与素材取值自洽
 [PASS] questions.json 存在且可被标准 json 解析
@@ -33,11 +33,13 @@ $ python tools/validate_bank.py --json
 [PASS] CSV 行数等于题数
 [PASS] CSV 与 JSON 的 question_id 一一对应
 [PASS] CSV 与 JSON 逐题逐字段一致
+[PASS] CSV 行尾统一为 CRLF
+[PASS] bank/ 下无残留 .tmp 临时文件
 [PASS] 素材中的联系人/法人在虚构名单内
 [PASS] 邮箱域名统一为 example.com
 ------------------------------------------------------------
-checks: 36, passed: 36, failed: 0
+checks: 38, passed: 38, failed: 0
 RESULT: PASS
-{"total_checks": 36, "passed": 36, "failed": 0, "failures": [], "result": "PASS"}
+{"total_checks": 38, "passed": 38, "failed": 0, "failures": [], "result": "PASS"}
 EXIT=0
-DURATION_MS=97
+DURATION_MS=126

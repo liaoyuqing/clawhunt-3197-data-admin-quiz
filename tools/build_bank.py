@@ -13,7 +13,9 @@ options 在 CSV 中用 " | " 连接，避免与中文标点冲突。
 from __future__ import annotations
 
 import csv
+import io
 import json
+import os
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -30,22 +32,36 @@ def load_part(name: str) -> list[dict]:
         return json.load(fh)
 
 
+def atomic_write_text(path: pathlib.Path, text: str, encoding: str = 'utf-8') -> None:
+    """先写同目录下的临时文件，fsync 落盘后再 os.replace 覆盖目标。
+
+    这样即使中途断电或进程被杀，目标文件也只会是旧版本或新版本，不会是半截内容；
+    临时文件与目标同目录，os.replace 才是同文件系统内的原子改名，不会出现 EXDEV。
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + '.tmp')
+    with open(tmp, 'w', encoding=encoding, newline='') as fh:
+        fh.write(text)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, path)
+
+
 def main() -> int:
     items = load_part('core.json') + load_part('scenario.json')
     items.sort(key=lambda q: (TYPE_ORDER[q['type']], q['question_id']))
     BANK.mkdir(parents=True, exist_ok=True)
 
-    with open(BANK / 'questions.json', 'w', encoding='utf-8', newline='\n') as fh:
-        json.dump(items, fh, ensure_ascii=False, indent=2)
-        fh.write('\n')
+    atomic_write_text(BANK / 'questions.json', json.dumps(items, ensure_ascii=False, indent=2) + '\n')
 
-    with open(BANK / 'questions.csv', 'w', encoding='utf-8-sig', newline='') as fh:
-        writer = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator='\r\n')
-        writer.writeheader()
-        for q in items:
-            row = {k: q[k] for k in FIELDS}
-            row['options'] = OPTION_SEP.join(q['options'])
-            writer.writerow(row)
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=FIELDS, lineterminator='\r\n')
+    writer.writeheader()
+    for q in items:
+        row = {k: q[k] for k in FIELDS}
+        row['options'] = OPTION_SEP.join(q['options'])
+        writer.writerow(row)
+    atomic_write_text(BANK / 'questions.csv', buffer.getvalue(), encoding='utf-8-sig')
 
     build_knowledge_map(items)
     counts = {}
@@ -82,8 +98,7 @@ def build_knowledge_map(items: list[dict]) -> None:
         lines.append(f'| {key} | {len(qs)} | {ids} | {tdesc} | {ddesc} |')
     covered = len(groups)
     lines += ['', f'合计 {len(items)} 题，覆盖 {covered} 个知识点。', '']
-    with open(BANK / 'knowledge-map.md', 'w', encoding='utf-8', newline='\n') as fh:
-        fh.write('\n'.join(lines))
+    atomic_write_text(BANK / 'knowledge-map.md', '\n'.join(lines))
 
 
 if __name__ == '__main__':

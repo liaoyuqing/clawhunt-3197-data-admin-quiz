@@ -28,49 +28,49 @@
     "S05": {
       "category": "dedup",
       "fixtures": [
-        "dedup-005.json"
-      ]
-    },
-    "S06": {
-      "category": "dedup",
-      "fixtures": [
         "dedup-006.json"
       ]
     },
-    "S07": {
+    "S06": {
       "category": "import",
       "fixtures": [
         "import-report-001.json"
       ]
     },
-    "S08": {
+    "S07": {
       "category": "import",
       "fixtures": [
         "import-report-002.json"
       ]
     },
-    "S09": {
+    "S08": {
       "category": "export",
       "fixtures": [
         "export-requests-001.json"
       ]
     },
-    "S10": {
+    "S09": {
       "category": "export",
       "fixtures": [
         "export-requests-002.json"
       ]
     },
-    "S11": {
+    "S10": {
       "category": "audit",
       "fixtures": [
         "audit-log-001.log"
       ]
     },
-    "S12": {
+    "S11": {
       "category": "ai",
       "fixtures": [
         "ai-suggestions-001.json"
+      ]
+    },
+    "S12": {
+      "category": "ai",
+      "fixtures": [
+        "ai-suggestions-002.json"
       ]
     }
   }

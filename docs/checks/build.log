@@ -1,4 +1,4 @@
 $ python tools/build_bank.py
 wrote 30 questions: 单选 8, 多选 6, 判断 4, 情景 12
 EXIT=0
-DURATION_MS=93
+DURATION_MS=125
