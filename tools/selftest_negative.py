@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import shutil
 import subprocess
@@ -14,6 +15,10 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# 子进程统一用 UTF-8 输出：Windows 中文环境下管道默认走本地代码页，
+# 直接按 utf-8 解码会抛 UnicodeDecodeError，让对照结果失真。
+CHILD_ENV = dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1')
 
 
 def run_case(name: str, mutate) -> tuple[bool, str]:
@@ -23,7 +28,8 @@ def run_case(name: str, mutate) -> tuple[bool, str]:
         mutate(work)
         proc = subprocess.run(
             [sys.executable, str(work / 'tools' / 'validate_bank.py')],
-            capture_output=True, text=True, encoding='utf-8', cwd=str(work),
+            capture_output=True, text=True, encoding='utf-8', errors='replace',
+            env=CHILD_ENV, cwd=str(work),
         )
         fails = [ln for ln in proc.stdout.splitlines() if ln.startswith('[FAIL]')]
         ok = proc.returncode != 0 and (bool(fails) or 'RESULT: FAIL' in proc.stdout)
