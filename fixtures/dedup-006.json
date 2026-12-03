@@ -1,0 +1,31 @@
+{
+  "fixture_id": "dedup-006",
+  "scenario": "会员企业档案查重：前 17 位相同，第 18 位校验码被人工补错",
+  "records": [
+    {
+      "record_id": "R-70218",
+      "enterprise_name": "合肥知野工业设计有限公司",
+      "uscc": "91340104MAC6Y7Q4DK",
+      "contact_name": "聂清芷",
+      "contact_phone": "0551-6523 9914",
+      "registered_address": "合肥市蜀山区望江西路 508 号 9 层",
+      "legal_person": "聂清芷",
+      "established_date": "2019-10-11",
+      "updated_at": "2026-05-27 08:51:00",
+      "uscc_valid": true
+    },
+    {
+      "record_id": "R-71556",
+      "enterprise_name": "合肥知野工业设计有限公司",
+      "uscc": "91340104MAC6Y7Q4D4",
+      "contact_name": "聂清芷",
+      "contact_phone": "0551-6523 9914",
+      "registered_address": "合肥市蜀山区望江西路 508 号 9 层",
+      "legal_person": "聂清芷",
+      "established_date": "2019-10-11",
+      "updated_at": "2026-10-30 19:22:00",
+      "uscc_valid": false
+    }
+  ],
+  "notes": "R-70218 的统一社会信用代码通过校验位；R-71556 的前 17 位与它完全一致，第 18 位为人工补录的 4，按 GB 32100-2015 加权模 31 复算应为 K，因此 R-71556 的代码本身不合法。"
+}

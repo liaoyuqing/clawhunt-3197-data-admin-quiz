@@ -1,0 +1,29 @@
+{
+  "fixture_id": "dedup-003",
+  "scenario": "会员企业档案查重：字号相同、主体不同",
+  "records": [
+    {
+      "record_id": "R-61024",
+      "enterprise_name": "苏州远山供应链管理有限公司",
+      "uscc": "91320594MAPM4PD95E",
+      "contact_name": "许知遥",
+      "contact_phone": "0512-6512 8834",
+      "registered_address": "苏州工业园区苏华路 8 号 A 座 1902 室",
+      "legal_person": "许承弼",
+      "established_date": "2018-11-05",
+      "updated_at": "2026-06-30 11:18:00"
+    },
+    {
+      "record_id": "R-94277",
+      "enterprise_name": "苏州远山供应链服务有限公司",
+      "uscc": "91320594MA1W9K3D5D",
+      "contact_name": "许知遥",
+      "contact_phone": "0512-6512 8834",
+      "registered_address": "苏州工业园区苏华路 8 号 A 座 1906 室",
+      "legal_person": "柯敏行",
+      "established_date": "2021-04-19",
+      "updated_at": "2026-11-02 09:47:00"
+    }
+  ],
+  "notes": "两家公司同楼层办公、共用一位对外联系人，统一社会信用代码不同。"
+}

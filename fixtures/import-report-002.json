@@ -1,0 +1,57 @@
+{
+  "fixture_id": "import-report-002",
+  "batch_id": "IMP-2026-11-26-03",
+  "submitted_at": "2026-11-26 15:08:52",
+  "submitted_by": "数据管理员 韩沐青",
+  "total_rows": 48,
+  "succeeded_rows": 44,
+  "failed_rows": 4,
+  "failures": [
+    {
+      "row": 4,
+      "field": "uscc",
+      "error_code": "BATCH_DUPLICATE",
+      "value": "91110108MA2LHDXEN3",
+      "message": "同一批次内该代码已在第 3 行出现",
+      "suggested_fix": "保留信息更完整的一行，另一行随批剔除"
+    },
+    {
+      "row": 5,
+      "field": "uscc",
+      "error_code": "BATCH_DUPLICATE",
+      "value": "91110108MA2LHDXEN3",
+      "message": "同一批次内该代码已在第 3 行出现",
+      "suggested_fix": "保留信息更完整的一行，另一行随批剔除"
+    },
+    {
+      "row": 11,
+      "field": "uscc",
+      "error_code": "EXISTS_IN_DB",
+      "value": "91330106MAH8HEG4LN",
+      "message": "库内已存在该统一社会信用代码（记录 R-88213）",
+      "suggested_fix": "走更新流程合并字段，不要新增第二条档案"
+    },
+    {
+      "row": 17,
+      "field": "enterprise_name",
+      "error_code": "NAME_BLANK_AFTER_TRIM",
+      "value": "　　",
+      "message": "名称去除空白后为空",
+      "suggested_fix": "补齐企业全称，注意全角空格"
+    }
+  ],
+  "warnings": [
+    {
+      "row": 22,
+      "field": "contact_phone",
+      "warning_code": "PHONE_FORMAT_SUSPECT",
+      "message": "号码位数不足，已导入但标记待核验"
+    },
+    {
+      "row": 30,
+      "field": "industry_code",
+      "warning_code": "INDUSTRY_INFERRED",
+      "message": "行业分类由名称推断，未经人工确认"
+    }
+  ]
+}

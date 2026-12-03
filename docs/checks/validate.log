@@ -1,0 +1,42 @@
+$ python tools/validate_bank.py
+[PASS] 题数等于 30
+[PASS] 题型取值合法
+[PASS] 题型分布 8/6/4/12
+[PASS] question_id 唯一
+[PASS] 题干不重复
+[PASS] 八个字段齐备且非空
+[PASS] 字段与选项结构合法
+[PASS] 答案格式合法
+[PASS] 单选题答案均为单个字母
+[PASS] 多选题答案均含 2 个及以上字母
+[PASS] 判断题固定两个选项且答案在 A/B 内
+[PASS] 知识点编号格式为 KP-nn 加名称
+[PASS] 难度取值在 easy/medium/hard 内
+[PASS] 解析长度不少于 40 字
+[PASS] 情景题 12 道
+[PASS] 情景题均有素材映射
+[PASS] 五类情景齐备
+[PASS] 查重判定类情景不少于 5 道
+[PASS] 情景题引用的素材文件全部存在
+[PASS] 题干中出现素材编号
+[PASS] 查重素材各含 2 条记录且字段齐备
+[PASS] 题干与查重素材的记录号、代码一致
+[PASS] 查重素材中的统一社会信用代码校验位正确（共校验 10 条）
+[PASS] uscc_valid 声明与实际一致
+[PASS] 校验报告的错误码与素材取值自洽
+[PASS] questions.json 存在且可被标准 json 解析
+[PASS] questions.json 顶层为数组
+[PASS] questions.json 与分片题库题数一致
+[PASS] questions.csv 存在
+[PASS] CSV 以 UTF-8 BOM 开头（Excel 可直接打开）
+[PASS] CSV 表头字段顺序正确
+[PASS] CSV 行数等于题数
+[PASS] CSV 与 JSON 的 question_id 一一对应
+[PASS] CSV 与 JSON 逐题逐字段一致
+[PASS] 素材中的联系人/法人在虚构名单内
+[PASS] 邮箱域名统一为 example.com
+------------------------------------------------------------
+checks: 36, passed: 36, failed: 0
+RESULT: PASS
+EXIT=0
+DURATION_MS=107

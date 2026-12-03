@@ -1,0 +1,29 @@
+{
+  "fixture_id": "dedup-002",
+  "scenario": "会员企业档案查重：两条记录均未填统一社会信用代码",
+  "records": [
+    {
+      "record_id": "R-77190",
+      "enterprise_name": "苏州衡拓智能装备有限公司",
+      "uscc": "",
+      "contact_name": "陆文卿",
+      "contact_phone": "0512-6677 2091",
+      "registered_address": "苏州工业园区星湖街 328 号 6 号厂房",
+      "legal_person": "范书言",
+      "established_date": "2017-03-22",
+      "updated_at": "2025-12-02 16:40:00"
+    },
+    {
+      "record_id": "R-93118",
+      "enterprise_name": "苏州衡拓智能装备有限公司",
+      "uscc": "",
+      "contact_name": "陆文卿",
+      "contact_phone": "0512-6677 2091",
+      "registered_address": "苏州工业园区星湖街 328 号 6 号厂房",
+      "legal_person": "范书言",
+      "established_date": "2017-03-22",
+      "updated_at": "2026-10-09 10:12:00"
+    }
+  ],
+  "notes": "两条记录的名称、注册地址、法定代表人均完全一致，来源分别为 2025 年线下活动登记表与 2026 年官网表单。"
+}

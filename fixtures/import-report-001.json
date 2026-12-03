@@ -1,0 +1,59 @@
+{
+  "fixture_id": "import-report-001",
+  "batch_id": "IMP-2026-11-24-07",
+  "submitted_at": "2026-11-24 10:32:18",
+  "submitted_by": "数据管理员 韩沐青",
+  "total_rows": 120,
+  "succeeded_rows": 115,
+  "failed_rows": 5,
+  "failures": [
+    {
+      "row": 3,
+      "field": "uscc",
+      "error_code": "USCC_CHECK_DIGIT",
+      "value": "91310115MAW41W5985",
+      "message": "统一社会信用代码第 18 位校验码不通过",
+      "suggested_fix": "回到营业执照核对代码，不要由系统改写校验位"
+    },
+    {
+      "row": 5,
+      "field": "contact_name",
+      "error_code": "REQUIRED_FIELD_MISSING",
+      "value": "",
+      "message": "必填字段为空",
+      "suggested_fix": "补齐联系人后重导该行"
+    },
+    {
+      "row": 8,
+      "field": "member_level",
+      "error_code": "ENUM_INVALID",
+      "value": "铂金",
+      "message": "字典值不在枚举范围内（可选值：普通/银卡/金卡/黑卡）",
+      "suggested_fix": "按会员制度换算等级后填写规范枚举值"
+    },
+    {
+      "row": 12,
+      "field": "established_date",
+      "error_code": "DATE_FORMAT_INVALID",
+      "value": "2026/13/45",
+      "message": "日期格式或取值非法，要求 YYYY-MM-DD",
+      "suggested_fix": "核对成立日期，月日不得越界"
+    },
+    {
+      "row": 19,
+      "field": "uscc",
+      "error_code": "USCC_LENGTH_INVALID",
+      "value": "91440305MA5FQ3T79",
+      "message": "统一社会信用代码长度不足 18 位",
+      "suggested_fix": "补齐 18 位后再校验"
+    }
+  ],
+  "warnings": [
+    {
+      "row": 21,
+      "field": "uscc",
+      "warning_code": "USCC_EMPTY",
+      "message": "统一社会信用代码为空，已导入但标记为待补全"
+    }
+  ]
+}

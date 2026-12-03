@@ -1,0 +1,12 @@
+$ python tools/selftest_negative.py
+[CAUGHT] 情景题少一道 :: [FAIL] 题数等于 30 :: 实际 29
+[CAUGHT] 统一社会信用代码校验位被改错 :: [FAIL] 查重素材中的统一社会信用代码校验位正确（共校验 10 条） :: dedup-001.json.R-88213 91330106MAH8HEG4LA; dedup-001.json.R-90456 91330106MAH8HEG4LA
+[CAUGHT] 题目缺字段 :: [FAIL] 字段与选项结构合法 :: Q01.explanation 缺字段
+[CAUGHT] CSV 答案与 JSON 不一致 :: [FAIL] CSV 与 JSON 逐题逐字段一致 :: Q05.answer
+[CAUGHT] 引用的素材文件被删 :: [FAIL] 情景题引用的素材文件全部存在 :: S11:audit-log-001.log
+[CAUGHT] JSON 被截断 :: [FAIL] bank/questions.json 不是合法 JSON :: Unterminated string starting at: line 442 column 5 (char 17439)
+------------------------------------------------------------
+negative cases: 6, caught: 6, missed: 0
+RESULT: PASS
+EXIT=0
+DURATION_MS=847

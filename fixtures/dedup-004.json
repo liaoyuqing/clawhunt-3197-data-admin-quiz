@@ -1,0 +1,31 @@
+{
+  "fixture_id": "dedup-004",
+  "scenario": "会员企业档案查重：现用名与曾用名交叉",
+  "records": [
+    {
+      "record_id": "R-50331",
+      "enterprise_name": "宁波澜川精密制造有限公司",
+      "uscc": "91330203MAH7K2M9RP",
+      "contact_name": "沈砚舟",
+      "contact_phone": "0574-8712 6605",
+      "registered_address": "宁波市鄞州区启明路 66 号",
+      "legal_person": "沈砚舟",
+      "established_date": "2015-08-27",
+      "updated_at": "2026-09-15 15:31:00",
+      "former_name": "宁波澜川机械有限公司"
+    },
+    {
+      "record_id": "R-88902",
+      "enterprise_name": "宁波澜川机械有限公司",
+      "uscc": "91330203MAT4W8N6P5",
+      "contact_name": "沈砚舟",
+      "contact_phone": "0574-8712 6605",
+      "registered_address": "宁波市鄞州区启明路 66 号",
+      "legal_person": "沈砚舟",
+      "established_date": "2013-02-18",
+      "updated_at": "2024-05-06 10:02:00",
+      "former_name": ""
+    }
+  ],
+  "notes": "R-50331 的曾用名与 R-88902 的现用名完全一致；R-88902 在会员系统中仍为「存续」状态，未见注销标记。"
+}

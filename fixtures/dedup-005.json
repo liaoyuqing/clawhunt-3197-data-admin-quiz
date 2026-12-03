@@ -1,0 +1,29 @@
+{
+  "fixture_id": "dedup-005",
+  "scenario": "会员企业档案查重：异地同名不同主体",
+  "records": [
+    {
+      "record_id": "R-40117",
+      "enterprise_name": "成都锦澜文化传播有限公司",
+      "uscc": "91510107MAC1CQGE1A",
+      "contact_name": "罗嘉禾",
+      "contact_phone": "028-8611 4432",
+      "registered_address": "成都市武侯区科华北路 62 号 11 层",
+      "legal_person": "罗嘉禾",
+      "established_date": "2020-07-08",
+      "updated_at": "2026-02-14 13:56:00"
+    },
+    {
+      "record_id": "R-41209",
+      "enterprise_name": "重庆锦澜文化传播有限公司",
+      "uscc": "91500103MAB3F9X2LE",
+      "contact_name": "汤沐言",
+      "contact_phone": "023-6388 7712",
+      "registered_address": "重庆市渝中区中山三路 121 号 7 层",
+      "legal_person": "汤沐言",
+      "established_date": "2016-09-23",
+      "updated_at": "2026-08-21 17:03:00"
+    }
+  ],
+  "notes": "两条记录字号相同，行政区划、法定代表人、联系人、成立日期均不同。"
+}

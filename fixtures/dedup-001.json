@@ -1,0 +1,29 @@
+{
+  "fixture_id": "dedup-001",
+  "scenario": "会员企业档案查重：同一统一社会信用代码，名称与联系人不同",
+  "records": [
+    {
+      "record_id": "R-88213",
+      "enterprise_name": "杭州青梧数字科技有限公司",
+      "uscc": "91330106MAH8HEG4LN",
+      "contact_name": "周雨桐",
+      "contact_phone": "0571-8826 4310",
+      "registered_address": "杭州市滨江区江晖路 1888 号 3 幢 12 层",
+      "legal_person": "沈奕辰",
+      "established_date": "2019-06-14",
+      "updated_at": "2026-03-11 09:24:00"
+    },
+    {
+      "record_id": "R-90456",
+      "enterprise_name": "杭州青梧数字科技集团有限公司",
+      "uscc": "91330106MAH8HEG4LN",
+      "contact_name": "顾清和",
+      "contact_phone": "0571-8826 4317",
+      "registered_address": "杭州市滨江区江晖路 1888 号 3 幢 12 层",
+      "legal_person": "沈奕辰",
+      "established_date": "2019-06-14",
+      "updated_at": "2026-11-18 14:05:00"
+    }
+  ],
+  "notes": "两条记录均来自会员导入批次 IMP-2026-11-17-02，R-90456 的名称在 2026 年 9 月工商核准变更后增加了「集团」字样。"
+}

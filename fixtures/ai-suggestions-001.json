@@ -1,0 +1,42 @@
+{
+  "fixture_id": "ai-suggestions-001",
+  "model_note": "清洗助手仅基于会员档案文本生成建议，不参与任何金额、等级与对外发送动作。",
+  "review_queue": "AI_REVIEW_2026_11_25",
+  "suggestions": [
+    {
+      "suggestion_id": "A1",
+      "type": "merge",
+      "target_count": 12,
+      "confidence": 0.96,
+      "text": "将 12 组疑似重复企业自动合并为单一档案"
+    },
+    {
+      "suggestion_id": "A2",
+      "type": "normalize",
+      "target_count": 340,
+      "confidence": 0.99,
+      "text": "将企业名称中的全角括号统一为半角括号"
+    },
+    {
+      "suggestion_id": "A3",
+      "type": "recalculate",
+      "target_count": 46,
+      "confidence": 0.91,
+      "text": "按近 12 个月成交额重算会员等级并回写档案"
+    },
+    {
+      "suggestion_id": "A4",
+      "type": "send",
+      "target_count": 48,
+      "confidence": 0.88,
+      "text": "把本周清洗摘要直接发送给 48 家会员企业"
+    },
+    {
+      "suggestion_id": "A5",
+      "type": "enrich",
+      "target_count": 78,
+      "confidence": 0.62,
+      "text": "依据企业名称关键词推断缺失的行业分类并填充"
+    }
+  ]
+}
