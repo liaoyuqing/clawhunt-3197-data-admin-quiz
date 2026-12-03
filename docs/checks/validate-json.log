@@ -42,4 +42,4 @@ checks: 38, passed: 38, failed: 0
 RESULT: PASS
 {"total_checks": 38, "passed": 38, "failed": 0, "failures": [], "result": "PASS"}
 EXIT=0
-DURATION_MS=137
+DURATION_MS=104

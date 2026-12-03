@@ -25,7 +25,7 @@ fixtures/               情景题使用的虚构记录与日志素材（交付�
   ai-suggestions-002.json              AI 清洗建议（5 条，含破坏性动作与对外发送）
 tools/
   build_bank.py         由 data/ 生成 bank/ 三个文件
-  validate_bank.py      题库自检（36 项断言）
+  validate_bank.py      题库自检（38 项断言）
   selftest_negative.py  反向对照：故意改坏题库，确认自检会变红
   run_checks.py         依次跑上面三步，把真实输出写进 docs/checks/
 docs/
@@ -58,7 +58,7 @@ wrote 30 questions: 单选 8, 多选 6, 判断 4, 情景 12
 python tools/validate_bank.py
 ```
 
-36 项断言全部通过时打印 `RESULT: PASS` 并以退出码 0 结束；任一项失败打印 `RESULT: FAIL`、退出码 1，失败项集中列在末尾。真实执行结果见 `docs/checks/validate.log`。
+38 项断言全部通过时打印 `RESULT: PASS` 并以退出码 0 结束；任一项失败打印 `RESULT: FAIL`、退出码 1，失败项集中列在末尾。真实执行结果见 `docs/checks/validate.log`。
 
 加 `--json` 可在末尾追加一行机器可读汇总（`total_checks` / `passed` / `failed` / `result`）。
 

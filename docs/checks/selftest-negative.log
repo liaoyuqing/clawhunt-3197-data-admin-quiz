@@ -9,4 +9,4 @@ $ python tools/selftest_negative.py
 negative cases: 6, caught: 6, missed: 0
 RESULT: PASS
 EXIT=0
-DURATION_MS=864
+DURATION_MS=839
